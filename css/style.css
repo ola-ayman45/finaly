@@ -1,0 +1,1361 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM & VARIABLES (الألوان والخطوط الأساسية)
+   ========================================================================== */
+:root {
+    /* Colors */
+    --primary-color: #0056b3;
+    --primary-light: #e6f0fa;
+    --secondary-color: #ffc107;
+    --text-dark: #1a202c;
+    --text-muted: #718096;
+    --bg-light: #f7fafc;
+    --bg-white: #ffffff;
+    --border-color: #e2e8f0;
+    
+    /* Layout & Spacing */
+    --max-width: 1200px;
+    --header-height: 80px;
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   2. RESET & BASE STYLES (التصفير والأساسيات)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Readex Pro', 'Poppins', sans-serif;
+    background-color: var(--bg-white);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ==========================================================================
+   4. HEADER & NAVIGATION (الهيدر والقوائم)
+   ========================================================================== */
+.header {
+    height: 70px;
+    background-color: #f0f4f8; 
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 100%;
+}
+/* ==========================================================================
+    (Glassmorphism) 
+   ========================================================================== */
+.header {
+    background-color: rgba(255, 255, 255, 0.6) !important; /* لون أبيض شفاف بنسبة 60% */
+    backdrop-filter: blur(10px) !important; /* تأثير التمويه الزجاجي للخلفية */
+    -webkit-backdrop-filter: blur(10px) !important; /* دعم متصفحات سفاري */
+    
+    position: fixed; /* لتثبيت الهيدر في الأعلى أثناء النزول بالصفحة */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* لضمان بقائه فوق جميع عناصر الصفحة */
+    
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important; /* خط سفلي ناعم جداً لكسر الحدة */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02) !important; /* ظل خفيف جداً يكاد لا يُرى */
+}
+
+body {
+    padding-top: 80px;
+}
+
+.nav__list {
+    display: flex;
+    gap: 35px; 
+}
+
+.nav__link {
+    font-family: 'Readex Pro', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #64748b; 
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s ease;
+}
+
+.nav__link i {
+    font-size: 11px;
+    color: #64748b; 
+    opacity: 0.8;
+    transition: color 0.3s ease;
+}
+
+.nav__link:hover, 
+.nav__link.active {
+    color: #1870eb; 
+}
+
+.nav__link:hover i, 
+.nav__link.active i {
+    color: #4375b9; 
+}
+
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header__icon-btn {
+    font-size: 18px;
+    color: #1e2d42;
+}
+
+.header__user-avatar {
+    width: 35px;
+    height: 35px;
+    background-color: #ffc107; 
+    color: #1e2d42;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   5. BUTTONS & UI ELEMENTS (الأزرار والمكونات العامة)
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.btn--primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn--primary:hover {
+    background-color: #004494;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn--outline {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn--outline:hover {
+    background-color: var(--primary-light);
+}
+
+.section-header {
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+/* ==========================================================================
+   6. HOMEPAGE SECTIONS (عناصر الصفحة الرئيسية)
+   ========================================================================== */
+.hero {
+    background-color: #f0f4f8 !important; 
+    padding: 100px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.hero__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.hero__content {
+    flex: 1;
+}
+
+.hero__title {
+    font-family: 'Readex Pro', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    color: #013263; 
+}
+
+.text-highlight {
+    color: #ffc107;
+}
+
+.hero__description {
+    font-family: 'Readex Pro', sans-serif;
+    color: #4a5568; 
+    font-size: 18px;
+    margin-bottom: 40px;
+    max-width: 550px;
+}
+
+.hero__btn.btn--primary {
+    background-color: #0d1b2a; 
+    color: #ffffff;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-family: 'Readex Pro', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.2);
+}
+
+.hero__image-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero__img {
+    border-radius: 20px;
+    z-index: 2;
+    position: relative;
+    max-width: 90%;
+}
+
+/* What We Offer */
+.offers {
+    background-color: #f0f4f8 !important; 
+    padding: 80px 0; 
+}
+
+.offers__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px; 
+    max-width: 1200px; 
+    margin: 0 auto;
+}
+
+.offer-card {
+    background: #ffffff;
+    padding: 40px 30px; 
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    text-align: left; 
+}
+
+.offer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border-color: #7a7871;
+}
+
+.offer-card__image-box {
+    width: 55px; 
+    height: 55px;
+    background: #e6f0fa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 20px 0; 
+}
+
+.offer-card__image-box i, 
+.offer-card__icon-img {
+    font-size: 22px;
+    color: #05455f !important; 
+}
+
+.offer-card__title {
+    font-family: 'Readex Pro', sans-serif;
+    font-size: 18px; 
+    font-weight: 700;
+    color: #023c7a !important; 
+    margin-bottom: 12px;
+}
+
+.offer-card__text {
+    font-family: 'Readex Pro', sans-serif;
+    color: #5c6d84 !important; 
+    font-size: 13.5px;
+    line-height: 1.6; 
+    margin-bottom: 0;
+}
+
+/* Our Featured Courses (الصفحة الرئيسية) */
+.courses {
+    background-color: #f0f4f8 !important; 
+    padding: 80px 0;
+}
+
+.courses__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px; 
+    max-width: 1200px; 
+    margin: 0 auto;
+}
+
+.course-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden; 
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    height: 100%; 
+}
+
+.course-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border-color: #a3a199; 
+}
+
+.course-card__img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.course-card__content {
+    padding: 25px 25px 30px 25px; 
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; 
+    width: 100%;
+}
+
+.course-card__title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #023c7a !important; 
+    margin-bottom: 15px;
+}
+
+.course-card__text {
+    font-size: 13.5px;
+    color: #64748b !important; 
+    line-height: 1.6;
+    margin-bottom: 25px; 
+    flex-grow: 1; 
+}
+
+.course-card__btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: transparent;
+    color: #0d1b2a !important; 
+    border: 2px solid #0d1b2a; 
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: auto; 
+}
+
+.course-card__btn:hover {
+    background-color: #0d1b2a;
+    color: #ffffff !important; 
+}
+
+/* Why Choose Us (الكبسولات) */
+.why-choose {
+    background-color: #f0f4f8 !important; 
+    padding: 80px 0;
+    text-align: center; 
+}
+
+.why-choose__grid {
+    display: flex;
+    justify-content: center; 
+    align-items: flex-start; 
+    gap: 80px; 
+    flex-wrap: wrap; 
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    width: 200px; 
+}
+
+.feature-item__icon-wrapper {
+    width: 120px; 
+    height: 100px; 
+    background-color: #e2e8f0; 
+    border-radius: 15px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px; 
+    overflow: hidden; 
+    padding: 10px; 
+}
+
+.feature-item__icon {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; 
+}
+
+.feature-item__label {
+    display: inline-block;
+    background-color: #fca311; 
+    color: #ffffff; 
+    padding: 8px 20px; 
+    border-radius: 50px; 
+    font-size: 13px; 
+    font-weight: 500;
+    white-space: nowrap; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+}
+
+/* What Our Students Say */
+.testimonials {
+    background-color: #f0f4f8 !important; 
+    padding: 80px 0;
+}
+
+.testimonials__flex {
+    display: flex;
+    justify-content: center; 
+    align-items: flex-start; 
+    gap: 20px; 
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.testimonial-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center; 
+    flex: 1; 
+    transition: transform 0.3s ease;
+}
+
+.testimonial-item:hover {
+    transform: translateY(-5px);
+}
+
+.testimonial-item__avatar {
+    width: 65px; 
+    height: 65px;
+    border-radius: 50%; 
+    object-fit: cover; 
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+}
+
+.testimonial-item__text {
+    font-family: 'Readex Pro', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #4a5568 !important; 
+}
+/* ==========================================================================
+        7. صفحة الكورسات 
+   ========================================================================== */
+
+.courses-hero {
+    background-color: var(--bg-light);
+    padding: 80px 0;
+    text-align: center; /* لتوسيط كل النصوص */
+}
+
+.courses-hero .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #001A3F;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.see-courses-btn {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.see-courses-btn:hover {
+    background-color: var(--accent-color);
+}
+
+/* ==========================================
+   3. CATEGORIES FILTERS (شريط الفلاتر)
+   ========================================== */
+.text-filter {
+    display: flex;
+    flex-direction: column; /* لجعل الكلمة فوق والأزرار تحتها */
+    align-items: center;    /* لتوسيط كل شيء في المنتصف تماماً */
+    gap: 15px;             /* مسافة بسيطة بين الكلمة والأزرار */
+    margin: 40px 0 50px 0; /* مسافات جمالية فوق وتحت الشريط */
+}
+
+.filter-label {
+    font-weight: 700;
+    font-size: 16px;
+    color: #0d1e3d; /* الكحلي الداكن */
+    text-align: center;
+}
+
+.filter-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center; /* لتوسيط الأزرار في المنتصف إذا نزلت لسطر جديد */
+}
+
+.filter-btn {
+    background-color: #f8fafd; /* اللون الرمادي الفاتح للخلفية */
+    color: #2b354e;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* الزر النشط الذي لونه أزرق */
+.filter-btn.active {
+    background-color: #011b36;
+    color: #FFFFFF;
+}
+
+.filter-btn:hover:not(.active) {
+    background-color: #e2e8f0;
+}
+/* ==========================================
+   4. COURSES GRID & CARDS
+   ========================================== */
+.category-section {
+    margin-bottom: 50px;
+}
+
+.category-title {
+    font-size: 20px;
+    font-weight: 700;
+    color:#004494;
+    margin-bottom: 25px;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.course-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #f1f4f9;
+}
+
+.course-card__thumb {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.course-card__body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.instructor-info {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.instructor-info img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.course-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #708296;
+    line-height: 1.4;
+}
+
+.meta-data {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+.meta-data span i {
+    color: var(--accent-color);
+    margin-right: 3px;
+}
+
+.course-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-top: 1px solid #f1f4f9;
+    margin-top: auto;
+}
+
+.rating {
+    color: #ffc107;
+    font-size: 12px;
+}
+
+.price {
+    font-weight: 700;
+    color:#e60505;
+    font-size: 16px;
+}
+
+
+
+/* ==========================================================================
+   8. COURSE DETAILS PAGE (صفحة تفاصيل الكورس)
+   ========================================================================== */
+
+body {
+    background-color: #F0F4F8 !important;
+}
+
+/* توزيع الصفحة: محتوى على اليمين وبطاقة على اليسار */
+.main-layout {
+    display: grid;
+    grid-template-columns: 2.6fr 1fr;
+    gap: 30px;
+    padding: 40px 20px;
+    align-items: flex-start;
+    direction: ltr; /* التوجيه الأجنبي للتخطيط العام */
+}
+
+/* --------------------------------------------------------------------------
+   1. القسم الأيمن: المحتوى الرئيسي (Content Area)
+   -------------------------------------------------------------------------- */
+.content-area {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.content-area section {
+    margin-bottom: 35px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.content-area section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* العناوين داخل الصفحة */
+.content-area h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0351be;
+    margin-bottom: 20px;
+    font-family: 'Readex Pro', sans-serif;
+}
+
+.content-area h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0351be;
+    margin-bottom: 20px;
+    font-family: 'Readex Pro', sans-serif;
+}
+
+/* قسم الترحيب والصورة (Course Intro) */
+.intro-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.course-intro p {
+    font-size: 15px;
+    color: #516786;
+    line-height: 1.7;
+}
+
+.main-course-img {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.main-course-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* قسم المدرب (Instructor Section) */
+.instructor-card {
+    display: flex;
+    gap: 20px;
+    background-color: #F8FAFC;
+    padding: 20px;
+    border-radius: 12px;
+    align-items: center;
+}
+
+.instructor-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ins-text h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0351be;
+    margin-bottom: 5px;
+}
+
+.ins-text .subtitle {
+    font-size: 13px;
+    color: #0056B3;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.ins-text .bio {
+    font-size: 14px;
+    color: #64748B;
+    line-height: 1.6;
+}
+
+/* قسم عن الكورس (About Course) */
+.about-course p {
+    font-size: 15px;
+    color: #64748B;
+    line-height: 1.7;
+}
+
+/* قسم المنهاج (Curriculum) */
+.curriculum-box {
+    background-color: #F8FAFC;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.curr-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0D1B2A;
+}
+
+.curr-item:last-child {
+    border-bottom: none;
+}
+
+.curr-item:first-child {
+    background-color: #E6F0FA; /* تمييز العنصر الأول للمعاينة */
+}
+
+.curr-item a {
+    color: #0056B3;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.curr-item .lect-count {
+    color: #A0AEC0;
+}
+
+/* قسم ماذا ستتعلم (Learning Outcomes) */
+.outcomes-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    list-style: none;
+}
+
+.outcomes-list li {
+    font-size: 14px;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.outcomes-list li::before {
+    content: '\f00c'; /* أيقونة الصح من FontAwesome */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #27C93F;
+}
+
+/* قسم المراجعات (Reviews) */
+.reviews h2 {
+    margin-bottom: 25px;
+}
+
+.review-item {
+    display: flex;
+    gap: 15px;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    align-items: flex-start;
+}
+
+.review-item:last-child {
+    margin-bottom: 0;
+}
+
+.review-item img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.review-content {
+    flex-grow: 1;
+}
+
+.rev-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.rev-header strong {
+    color: #001A3F;
+}
+
+.rev-header .stars {
+    color: #FFC107;
+    font-size: 12px;
+}
+
+.review-content p {
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.6;
+    text-align: right; /* المحاذاة لليمين للنصوص العربية */
+    direction: rtl;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. القسم الأيسر: البطاقة الجانبية (Sidebar)
+   -------------------------------------------------------------------------- */
+.sidebar {
+    position: relative;
+}
+
+.sticky-card {
+    position: sticky;
+    top: 100px; /* لتظل معلقة أثناء النزول بالصفحة */
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid #E2E8F0;
+    text-align: center;
+}
+
+.price-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.price-header span:first-child {
+    font-size: 16px;
+    color: #64748B;
+}
+
+.price-tag {
+    font-size: 32px;
+    font-weight: 700;
+    color: #e60505;
+    font-family: 'Readex Pro', sans-serif;
+}
+
+.rating-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #64748B;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 15px;
+}
+
+.rating-info .stars {
+    color: #FFC107;
+    font-size: 14px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    text-align: center;
+}
+
+.info-item span {
+    display: block;
+    font-size: 11px;
+    color: #A0AEC0;
+    margin-bottom: 5px;
+}
+
+.info-item strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: #001A3F;
+}
+
+.mini-instructor {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.mini-instructor img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.mini-instructor strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: #001A3F;
+    display: block;
+}
+
+.mini-instructor p {
+    font-size: 11px;
+    color: #64748B;
+}
+
+.benefits-footer {
+    font-size: 12px;
+    color: #A0AEC0;
+}
+
+/* ==========================================================================
+   9. ABOUT US PAGE (صفحة عن المركز) - محاكاة كاملة للتصميم
+   ========================================================================== */
+
+/* تنسيق الصورة الكبيرة في الأعلى */
+.about-hero .hero-img-wrapper img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 20px 0 40px 0;
+}
+
+/* قسم المقدمة (توسيط كامل للنصوص) */
+.about-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+.about-intro h1 { 
+    font-size: 32px; 
+    font-weight: 700;
+    color:#03295f;
+;
+    margin-bottom: 15px; 
+    font-family: 'Readex Pro', sans-serif;
+}
+
+.about-intro p { 
+    font-size: 14px; 
+    color: #001A3F; 
+    line-height: 1.8;
+}
+
+/* كروت الرؤية والرسالة (بيضاء بظل خفيف وبدون خط جانبي) */
+.mission-vision {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    max-width: 900px;
+    margin: 0 auto 60px auto;
+}
+
+.mission-vision .info-card {
+    background: #ffffff;
+    padding: 30px 20px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    text-align: center; /* توسيط النصوص داخل الكرت */
+}
+
+.mission-vision h3 { 
+    font-size: 18px;
+    font-weight: 700;
+    color: #0056B3;
+    margin-bottom: 10px; 
+    font-family: 'Readex Pro', sans-serif;
+}
+
+.mission-vision p {
+    font-size: 13px;
+    color: #001A3F;
+    line-height: 1.6;
+}
+
+/* عنوان الفريق (توسيط) */
+.team-section-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #001A3F;
+    margin-bottom: 30px;
+    font-family: 'Readex Pro', sans-serif;
+}
+/* توسيط عنوان Our Team */
+.our-team .section-title {
+    text-align: center;
+        color: #03295f;
+
+    margin-bottom: 50px; /* مسافة ناعمة تحت العنوان */
+}
+
+/* شبكة الفريق */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 أعمدة كما بالصورة */
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto 60px auto;
+}
+
+.team-card { 
+    background: #ffffff;
+    padding: 20px 10px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    text-align: center; 
+}
+
+.team-card img { 
+    width: 60px; 
+    height: 60px; 
+    border-radius: 50%; 
+    margin: 0 auto 15px auto; 
+    object-fit: cover;
+}
+
+.team-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0056B3;
+    margin-bottom: 5px;
+}
+
+.team-card .role {
+    color: #001A3F;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.team-card .exp { 
+    color: #64748B; 
+    font-size: 11px; 
+}
+
+/* حاوية الإحصائيات (تعديل جذري لتصبح كروت بيضاء منفصلة كالصورة) */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 كروت مصفوفة بالعرض */
+    gap: 20px;
+    background: transparent; /* إزالة الخلفية الكحلية */
+    padding: 0;
+    max-width: 600px;
+    margin: 0 auto 60px auto;
+}
+
+.stat-box { 
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    display: flex; 
+    flex-direction: column; /* جعل الأيقونة فوق النصوص */
+    align-items: center; 
+    justify-content: center;
+    gap: 8px; 
+    text-align: center;
+}
+
+.stat-box i { 
+    font-size: 24px; 
+    color: #0056B3; 
+}
+
+.stat-info span { 
+    display: block; 
+    font-size: 11px; 
+    color: #64748B;
+    margin-bottom: 2px;
+}
+
+.stat-info strong { 
+    font-size: 18px; 
+    color: #001A3F;
+    font-weight: 700;
+}
+
+/* توافق الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .mission-vision, .team-grid, .stats-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================================================
+   10. FOOTER & CTA (التذييل والنداء للتسجيل)
+   ========================================================================== */
+.footer-wrapper {
+    background-color: #001A3F; 
+    color: #ffffff;
+    border-radius: 20px; 
+    max-width: 1200px;
+    width: calc(100% - 40px); 
+    margin: 60px auto; 
+    padding: 60px 30px 40px 30px; 
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.footer-wrapper .container {
+    max-width: 1000px; 
+    margin: 0 auto;
+}
+
+.cta-title {
+    font-family: 'Readex Pro', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.btn-register {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #001A3F;
+    padding: 12px 35px;
+    border-radius: 30px; 
+    font-family: 'Readex Pro', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 40px;
+    text-decoration: none;
+}
+
+.btn-register:hover {
+    background-color: #f0f4f8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+.footer__socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.social-icon {
+    width: 38px;
+    height: 38px;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+}
+
+.main-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1); 
+    padding-top: 25px;
+}
+
+.footer__policy {
+    font-family: 'Readex Pro', sans-serif;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.footer__copyright {
+    font-family: 'Readex Pro', sans-serif;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
